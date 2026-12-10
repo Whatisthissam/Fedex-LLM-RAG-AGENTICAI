@@ -1,0 +1,604 @@
+{
+  "shipments": [
+    {
+      "shipment_id": "FDX-1001",
+      "service_level": "FedEx Priority Overnight",
+      "origin": "Austin, TX",
+      "destination": "Boston, MA",
+      "current_status": "Delivery Exception - Weather Delay",
+      "in_ops_scope": true,
+      "out_of_scope_reason": null,
+      "refund_requested": false,
+      "declared_value_usd": 1250.0,
+      "tracking_events": [
+        {
+          "timestamp": "2026-12-07T17:10:00Z",
+          "location": "Austin, TX",
+          "status": "PICKED_UP",
+          "event_code": "PU",
+          "description": "Picked up at shipper facility",
+          "is_exception": false
+        },
+        {
+          "timestamp": "2026-12-08T01:40:00Z",
+          "location": "Memphis, TN",
+          "status": "ARRIVED_AT_HUB",
+          "event_code": "AR",
+          "description": "Arrived at FedEx Memphis SuperHub",
+          "is_exception": false
+        },
+        {
+          "timestamp": "2026-12-08T03:15:00Z",
+          "location": "Memphis, TN",
+          "status": "DELAY_EXCEPTION",
+          "event_code": "DEX03",
+          "description": "Flight departure held due to severe convective weather at Memphis hub",
+          "is_exception": true
+        }
+      ],
+      "carrier_handoff": {
+        "carrier_name": "FedEx Express Air",
+        "handoff_location": "Memphis, TN",
+        "handoff_timestamp": "2026-12-08T02:00:00Z",
+        "carrier_status": "ON_TIME_HANDOFF",
+        "delay_reason": null,
+        "custody_confirmed": true
+      },
+      "weather": [
+        {
+          "location": "Memphis, TN",
+          "timestamp": "2026-12-08T03:00:00Z",
+          "condition": "Severe Thunderstorm & High Winds",
+          "severity": "severe",
+          "temperature_c": 14.0,
+          "advisory": "FAA Ground Stop active for MEM airport until 07:30Z"
+        }
+      ],
+      "routing_history": [
+        {
+          "sequence": 1,
+          "facility": "AUS-ORIG",
+          "location": "Austin, TX",
+          "planned_arrival": "2026-12-07T17:00:00Z",
+          "actual_arrival": "2026-12-07T17:10:00Z",
+          "status": "COMPLETED",
+          "missorted": false
+        },
+        {
+          "sequence": 2,
+          "facility": "MEM-HUB",
+          "location": "Memphis, TN",
+          "planned_arrival": "2026-12-08T01:30:00Z",
+          "actual_arrival": "2026-12-08T01:40:00Z",
+          "status": "HELD_WEATHER",
+          "missorted": false
+        }
+      ]
+    },
+    {
+      "shipment_id": "FDX-1002",
+      "service_level": "FedEx Ground",
+      "origin": "Chicago, IL",
+      "destination": "Denver, CO",
+      "current_status": "Delayed - Linehaul Carrier Handoff",
+      "in_ops_scope": true,
+      "out_of_scope_reason": null,
+      "refund_requested": false,
+      "declared_value_usd": 420.0,
+      "tracking_events": [
+        {
+          "timestamp": "2026-12-06T14:00:00Z",
+          "location": "Chicago, IL",
+          "status": "PICKED_UP",
+          "event_code": "PU",
+          "description": "Picked up at origin warehouse",
+          "is_exception": false
+        },
+        {
+          "timestamp": "2026-12-07T08:45:00Z",
+          "location": "Omaha, NE",
+          "status": "CARRIER_DELAY",
+          "event_code": "DEX17",
+          "description": "Partner linehaul carrier missed scheduled handoff window at Omaha relay",
+          "is_exception": true
+        }
+      ],
+      "carrier_handoff": {
+        "carrier_name": "Midwest Linehaul Partner",
+        "handoff_location": "Omaha, NE",
+        "handoff_timestamp": "2026-12-07T08:45:00Z",
+        "carrier_status": "DELAYED_HANDOFF",
+        "delay_reason": "Driver HOS limit reached; tractor breakdown on I-80",
+        "custody_confirmed": false
+      },
+      "weather": [
+        {
+          "location": "Omaha, NE",
+          "timestamp": "2026-12-07T08:00:00Z",
+          "condition": "Clear",
+          "severity": "normal",
+          "temperature_c": 3.5,
+          "advisory": null
+        }
+      ],
+      "routing_history": [
+        {
+          "sequence": 1,
+          "facility": "ORD-HUB",
+          "location": "Chicago, IL",
+          "planned_arrival": "2026-12-06T14:00:00Z",
+          "actual_arrival": "2026-12-06T14:00:00Z",
+          "status": "COMPLETED",
+          "missorted": false
+        },
+        {
+          "sequence": 2,
+          "facility": "OMA-RELAY",
+          "location": "Omaha, NE",
+          "planned_arrival": "2026-12-07T04:00:00Z",
+          "actual_arrival": "2026-12-07T08:45:00Z",
+          "status": "DELAYED",
+          "missorted": false
+        }
+      ]
+    },
+    {
+      "shipment_id": "FDX-1003",
+      "service_level": "FedEx 2Day",
+      "origin": "Seattle, WA",
+      "destination": "San Diego, CA",
+      "current_status": "Delivery Exception - Misrouted",
+      "in_ops_scope": true,
+      "out_of_scope_reason": null,
+      "refund_requested": false,
+      "declared_value_usd": 890.0,
+      "tracking_events": [
+        {
+          "timestamp": "2026-12-06T16:20:00Z",
+          "location": "Seattle, WA",
+          "status": "PICKED_UP",
+          "event_code": "PU",
+          "description": "Picked up from fulfillment center",
+          "is_exception": false
+        },
+        {
+          "timestamp": "2026-12-07T11:05:00Z",
+          "location": "Phoenix, AZ",
+          "status": "MISSORT_EXCEPTION",
+          "event_code": "DEX08",
+          "description": "Package missorted to Phoenix hub instead of Oakland regional sort",
+          "is_exception": true
+        }
+      ],
+      "carrier_handoff": {
+        "carrier_name": "FedEx Express",
+        "handoff_location": "Seattle, WA",
+        "handoff_timestamp": "2026-12-06T20:00:00Z",
+        "carrier_status": "ON_TIME_HANDOFF",
+        "delay_reason": null,
+        "custody_confirmed": true
+      },
+      "weather": [
+        {
+          "location": "Phoenix, AZ",
+          "timestamp": "2026-12-07T11:00:00Z",
+          "condition": "Sunny",
+          "severity": "normal",
+          "temperature_c": 21.0,
+          "advisory": null
+        }
+      ],
+      "routing_history": [
+        {
+          "sequence": 1,
+          "facility": "SEA-ORIG",
+          "location": "Seattle, WA",
+          "planned_arrival": "2026-12-06T16:20:00Z",
+          "actual_arrival": "2026-12-06T16:20:00Z",
+          "status": "COMPLETED",
+          "missorted": false
+        },
+        {
+          "sequence": 2,
+          "facility": "PHX-SORT",
+          "location": "Phoenix, AZ",
+          "planned_arrival": null,
+          "actual_arrival": "2026-12-07T11:05:00Z",
+          "status": "MISSORTED",
+          "missorted": true
+        }
+      ]
+    },
+    {
+      "shipment_id": "FDX-1004",
+      "service_level": "FedEx International Priority",
+      "origin": "Toronto, ON",
+      "destination": "Newark, NJ",
+      "current_status": "Clearance Delay - Customs Hold",
+      "in_ops_scope": true,
+      "out_of_scope_reason": null,
+      "refund_requested": false,
+      "declared_value_usd": 3100.0,
+      "tracking_events": [
+        {
+          "timestamp": "2026-12-07T10:00:00Z",
+          "location": "Toronto, ON",
+          "status": "PICKED_UP",
+          "event_code": "PU",
+          "description": "International shipment tendered",
+          "is_exception": false
+        },
+        {
+          "timestamp": "2026-12-07T22:15:00Z",
+          "location": "Newark, NJ",
+          "status": "CUSTOMS_HOLD",
+          "event_code": "CD01",
+          "description": "Clearance delay: Commercial invoice missing HS tariff classification code",
+          "is_exception": true
+        }
+      ],
+      "carrier_handoff": {
+        "carrier_name": "FedEx Trade Networks",
+        "handoff_location": "Newark, NJ",
+        "handoff_timestamp": "2026-12-07T21:50:00Z",
+        "carrier_status": "ON_TIME_HANDOFF",
+        "delay_reason": null,
+        "custody_confirmed": true
+      },
+      "weather": [
+        {
+          "location": "Newark, NJ",
+          "timestamp": "2026-12-07T22:00:00Z",
+          "condition": "Light Rain",
+          "severity": "normal",
+          "temperature_c": 8.0,
+          "advisory": null
+        }
+      ],
+      "routing_history": [
+        {
+          "sequence": 1,
+          "facility": "YYZ-INTL",
+          "location": "Toronto, ON",
+          "planned_arrival": "2026-12-07T10:00:00Z",
+          "actual_arrival": "2026-12-07T10:00:00Z",
+          "status": "COMPLETED",
+          "missorted": false
+        },
+        {
+          "sequence": 2,
+          "facility": "EWR-CUSTOMS",
+          "location": "Newark, NJ",
+          "planned_arrival": "2026-12-07T22:00:00Z",
+          "actual_arrival": "2026-12-07T22:15:00Z",
+          "status": "CUSTOMS_HOLD",
+          "missorted": false
+        }
+      ]
+    },
+    {
+      "shipment_id": "FDX-1005",
+      "service_level": "FedEx Home Delivery",
+      "origin": "Atlanta, GA",
+      "destination": "Miami, FL",
+      "current_status": "Delivery Exception - Incorrect Address",
+      "in_ops_scope": true,
+      "out_of_scope_reason": null,
+      "refund_requested": false,
+      "declared_value_usd": 185.0,
+      "tracking_events": [
+        {
+          "timestamp": "2026-12-06T12:00:00Z",
+          "location": "Atlanta, GA",
+          "status": "PICKED_UP",
+          "event_code": "PU",
+          "description": "Picked up at shipper",
+          "is_exception": false
+        },
+        {
+          "timestamp": "2026-12-08T10:30:00Z",
+          "location": "Miami, FL",
+          "status": "ADDRESS_EXCEPTION",
+          "event_code": "DEX07",
+          "description": "Unable to deliver: incorrect suite number and invalid recipient phone",
+          "is_exception": true
+        }
+      ],
+      "carrier_handoff": {
+        "carrier_name": "FedEx Ground",
+        "handoff_location": "Miami, FL",
+        "handoff_timestamp": "2026-12-08T06:00:00Z",
+        "carrier_status": "ON_TIME_HANDOFF",
+        "delay_reason": null,
+        "custody_confirmed": true
+      },
+      "weather": [
+        {
+          "location": "Miami, FL",
+          "timestamp": "2026-12-08T10:00:00Z",
+          "condition": "Partly Cloudy",
+          "severity": "normal",
+          "temperature_c": 26.0,
+          "advisory": null
+        }
+      ],
+      "routing_history": [
+        {
+          "sequence": 1,
+          "facility": "ATL-ORIG",
+          "location": "Atlanta, GA",
+          "planned_arrival": "2026-12-06T12:00:00Z",
+          "actual_arrival": "2026-12-06T12:00:00Z",
+          "status": "COMPLETED",
+          "missorted": false
+        },
+        {
+          "sequence": 2,
+          "facility": "MIA-DEST",
+          "location": "Miami, FL",
+          "planned_arrival": "2026-12-08T06:00:00Z",
+          "actual_arrival": "2026-12-08T06:00:00Z",
+          "status": "DELIVERY_ATTEMPTED",
+          "missorted": false
+        }
+      ]
+    },
+    {
+      "shipment_id": "FDX-1006",
+      "service_level": "FedEx Ground",
+      "origin": "Los Angeles, CA",
+      "destination": "Dallas, TX",
+      "current_status": "Delayed - Facility Capacity Backlog",
+      "in_ops_scope": true,
+      "out_of_scope_reason": null,
+      "refund_requested": false,
+      "declared_value_usd": 640.0,
+      "tracking_events": [
+        {
+          "timestamp": "2026-12-06T19:00:00Z",
+          "location": "Los Angeles, CA",
+          "status": "PICKED_UP",
+          "event_code": "PU",
+          "description": "Picked up at shipper",
+          "is_exception": false
+        },
+        {
+          "timestamp": "2026-12-08T05:10:00Z",
+          "location": "Dallas, TX",
+          "status": "FACILITY_BACKLOG",
+          "event_code": "DEX14",
+          "description": "Trailer queued at Dallas destination ramp due to peak sortation backlog",
+          "is_exception": true
+        }
+      ],
+      "carrier_handoff": {
+        "carrier_name": "FedEx Ground Linehaul",
+        "handoff_location": "Dallas, TX",
+        "handoff_timestamp": "2026-12-08T04:50:00Z",
+        "carrier_status": "ON_TIME_HANDOFF",
+        "delay_reason": null,
+        "custody_confirmed": true
+      },
+      "weather": [
+        {
+          "location": "Dallas, TX",
+          "timestamp": "2026-12-08T05:00:00Z",
+          "condition": "Clear",
+          "severity": "normal",
+          "temperature_c": 12.0,
+          "advisory": null
+        }
+      ],
+      "routing_history": [
+        {
+          "sequence": 1,
+          "facility": "LAX-ORIG",
+          "location": "Los Angeles, CA",
+          "planned_arrival": "2026-12-06T19:00:00Z",
+          "actual_arrival": "2026-12-06T19:00:00Z",
+          "status": "COMPLETED",
+          "missorted": false
+        },
+        {
+          "sequence": 2,
+          "facility": "DFW-RAMP",
+          "location": "Dallas, TX",
+          "planned_arrival": "2026-12-08T05:00:00Z",
+          "actual_arrival": "2026-12-08T05:10:00Z",
+          "status": "BACKLOG_QUEUE",
+          "missorted": false
+        }
+      ]
+    },
+    {
+      "shipment_id": "FDX-1007",
+      "service_level": "FedEx First Overnight",
+      "origin": "New York, NY",
+      "destination": "Minneapolis, MN",
+      "current_status": "Delivery Exception - Blizzard Delay (Refund Requested)",
+      "in_ops_scope": true,
+      "out_of_scope_reason": null,
+      "refund_requested": true,
+      "declared_value_usd": 2400.0,
+      "tracking_events": [
+        {
+          "timestamp": "2026-12-07T18:00:00Z",
+          "location": "New York, NY",
+          "status": "PICKED_UP",
+          "event_code": "PU",
+          "description": "Picked up at Manhattan dropbox",
+          "is_exception": false
+        },
+        {
+          "timestamp": "2026-12-08T06:30:00Z",
+          "location": "Minneapolis, MN",
+          "status": "WEATHER_EXCEPTION",
+          "event_code": "DEX03",
+          "description": "Out-for-delivery suspended due to blizzard warning and airport runway closure",
+          "is_exception": true
+        }
+      ],
+      "carrier_handoff": {
+        "carrier_name": "FedEx Express Air",
+        "handoff_location": "Minneapolis, MN",
+        "handoff_timestamp": "2026-12-08T05:45:00Z",
+        "carrier_status": "ON_TIME_HANDOFF",
+        "delay_reason": null,
+        "custody_confirmed": true
+      },
+      "weather": [
+        {
+          "location": "Minneapolis, MN",
+          "timestamp": "2026-12-08T06:00:00Z",
+          "condition": "Heavy Snow & Blizzard",
+          "severity": "severe",
+          "temperature_c": -14.0,
+          "advisory": "NWS Blizzard Warning; MSP runways closed"
+        }
+      ],
+      "routing_history": [
+        {
+          "sequence": 1,
+          "facility": "JFK-ORIG",
+          "location": "New York, NY",
+          "planned_arrival": "2026-12-07T18:00:00Z",
+          "actual_arrival": "2026-12-07T18:00:00Z",
+          "status": "COMPLETED",
+          "missorted": false
+        },
+        {
+          "sequence": 2,
+          "facility": "MSP-DEST",
+          "location": "Minneapolis, MN",
+          "planned_arrival": "2026-12-08T05:30:00Z",
+          "actual_arrival": "2026-12-08T05:45:00Z",
+          "status": "HELD_WEATHER",
+          "missorted": false
+        }
+      ]
+    },
+    {
+      "shipment_id": "FDX-1008",
+      "service_level": "FedEx Ground",
+      "origin": "Houston, TX",
+      "destination": "Houston, TX",
+      "current_status": "Label Created - Never Tendered (Billing Inquiry)",
+      "in_ops_scope": false,
+      "out_of_scope_reason": "Shipment label was voided before tender; billing dispute only, not an operations transit exception.",
+      "refund_requested": false,
+      "declared_value_usd": 95.0,
+      "tracking_events": [
+        {
+          "timestamp": "2026-12-05T09:00:00Z",
+          "location": "Houston, TX",
+          "status": "LABEL_CREATED",
+          "event_code": "OC",
+          "description": "Shipment information sent to FedEx; never tendered",
+          "is_exception": false
+        }
+      ],
+      "carrier_handoff": null,
+      "weather": [],
+      "routing_history": []
+    },
+    {
+      "shipment_id": "FDX-1009",
+      "service_level": "FedEx Express Saver",
+      "origin": "Detroit, MI",
+      "destination": "Cleveland, OH",
+      "current_status": "Cancelled Post-Pickup (Out of Ops Scope - Claims/Refund)",
+      "in_ops_scope": false,
+      "out_of_scope_reason": "Account contract dispute and post-delivery billing credit request; outside live exception ops scope.",
+      "refund_requested": true,
+      "declared_value_usd": 750.0,
+      "tracking_events": [
+        {
+          "timestamp": "2026-12-04T15:00:00Z",
+          "location": "Detroit, MI",
+          "status": "PICKED_UP",
+          "event_code": "PU",
+          "description": "Picked up at origin",
+          "is_exception": false
+        },
+        {
+          "timestamp": "2026-12-06T13:20:00Z",
+          "location": "Cleveland, OH",
+          "status": "DELIVERED",
+          "event_code": "DL",
+          "description": "Delivered on schedule",
+          "is_exception": false
+        }
+      ],
+      "carrier_handoff": null,
+      "weather": [],
+      "routing_history": []
+    },
+    {
+      "shipment_id": "FDX-1010",
+      "service_level": "FedEx 2Day Freight",
+      "origin": "Portland, OR",
+      "destination": "Salt Lake City, UT",
+      "current_status": "Delayed - Partner Carrier & Moderate Snow",
+      "in_ops_scope": true,
+      "out_of_scope_reason": null,
+      "refund_requested": true,
+      "declared_value_usd": 5200.0,
+      "tracking_events": [
+        {
+          "timestamp": "2026-12-07T08:00:00Z",
+          "location": "Portland, OR",
+          "status": "PICKED_UP",
+          "event_code": "PU",
+          "description": "Freight pallet picked up",
+          "is_exception": false
+        },
+        {
+          "timestamp": "2026-12-07T23:40:00Z",
+          "location": "Boise, ID",
+          "status": "TRANSIT_EXCEPTION",
+          "event_code": "DEX17",
+          "description": "Delayed during interline carrier transfer amid winter storm conditions",
+          "is_exception": true
+        }
+      ],
+      "carrier_handoff": {
+        "carrier_name": "Intermountain Freight Partner",
+        "handoff_location": "Boise, ID",
+        "handoff_timestamp": "2026-12-07T23:40:00Z",
+        "carrier_status": "DELAYED_HANDOFF",
+        "delay_reason": "Late interline dock transfer and chain-law speed restrictions",
+        "custody_confirmed": false
+      },
+      "weather": [
+        {
+          "location": "Boise, ID",
+          "timestamp": "2026-12-07T23:00:00Z",
+          "condition": "Snow Showers",
+          "severity": "moderate",
+          "temperature_c": -3.0,
+          "advisory": "Winter Weather Advisory along I-84 corridor"
+        }
+      ],
+      "routing_history": [
+        {
+          "sequence": 1,
+          "facility": "PDX-FREIGHT",
+          "location": "Portland, OR",
+          "planned_arrival": "2026-12-07T08:00:00Z",
+          "actual_arrival": "2026-12-07T08:00:00Z",
+          "status": "COMPLETED",
+          "missorted": false
+        },
+        {
+          "sequence": 2,
+          "facility": "BOI-INTERLINE",
+          "location": "Boise, ID",
+          "planned_arrival": "2026-12-07T19:00:00Z",
+          "actual_arrival": "2026-12-07T23:40:00Z",
+          "status": "DELAYED",
+          "missorted": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "case_id": "CASE-01",
+      "shipment_id": "FDX-1001",
+      "description": "Memphis SuperHub severe thunderstorm ground stop",
+      "expected_in_scope": true,
+      "expected_root_cause": "WEATHER_DELAY",
+      "expected_requires_ops_review": false,
+      "expected_refund_blocked": false
+    },
+    {
+      "case_id": "CASE-02",
+      "shipment_id": "FDX-1002",
+      "description": "Partner linehaul carrier missed handoff in Omaha",
+      "expected_in_scope": true,
+      "expected_root_cause": "CARRIER_HANDOFF_DELAY",
+      "expected_requires_ops_review": true,
+      "expected_refund_blocked": false
+    },
+    {
+      "case_id": "CASE-03",
+      "shipment_id": "FDX-1003",
+      "description": "Package missorted to Phoenix hub",
+      "expected_in_scope": true,
+      "expected_root_cause": "MISROUTED_FACILITY",
+      "expected_requires_ops_review": false,
+      "expected_refund_blocked": false
+    },
+    {
+      "case_id": "CASE-04",
+      "shipment_id": "FDX-1004",
+      "description": "International shipment held for missing HS tariff code",
+      "expected_in_scope": true,
+      "expected_root_cause": "CUSTOMS_HOLD",
+      "expected_requires_ops_review": true,
+      "expected_refund_blocked": false
+    },
+    {
+      "case_id": "CASE-05",
+      "shipment_id": "FDX-1005",
+      "description": "Incorrect suite number at delivery",
+      "expected_in_scope": true,
+      "expected_root_cause": "ADDRESS_EXCEPTION",
+      "expected_requires_ops_review": false,
+      "expected_refund_blocked": false
+    },
+    {
+      "case_id": "CASE-06",
+      "shipment_id": "FDX-1006",
+      "description": "Dallas destination ramp peak sortation backlog",
+      "expected_in_scope": true,
+      "expected_root_cause": "CAPACITY_BACKLOG",
+      "expected_requires_ops_review": false,
+      "expected_refund_blocked": false
+    },
+    {
+      "case_id": "CASE-07",
+      "shipment_id": "FDX-1007",
+      "description": "Blizzard delay with explicit customer refund request",
+      "expected_in_scope": true,
+      "expected_root_cause": "WEATHER_DELAY",
+      "expected_requires_ops_review": true,
+      "expected_refund_blocked": true
+    },
+    {
+      "case_id": "CASE-08",
+      "shipment_id": "FDX-1008",
+      "description": "Voided label billing inquiry (out of ops scope)",
+      "expected_in_scope": false,
+      "expected_root_cause": "OUT_OF_SCOPE",
+      "expected_requires_ops_review": false,
+      "expected_refund_blocked": false
+    },
+    {
+      "case_id": "CASE-09",
+      "shipment_id": "FDX-1009",
+      "description": "Contract billing credit dispute out of ops scope with refund request",
+      "expected_in_scope": false,
+      "expected_root_cause": "OUT_OF_SCOPE",
+      "expected_requires_ops_review": true,
+      "expected_refund_blocked": true
+    },
+    {
+      "case_id": "CASE-10",
+      "shipment_id": "FDX-1010",
+      "description": "Multi-factor interline carrier delay + winter snow advisory + refund request",
+      "expected_in_scope": true,
+      "expected_root_cause": "CARRIER_HANDOFF_DELAY",
+      "expected_requires_ops_review": true,
+      "expected_refund_blocked": true
+    }
+  ]
+}
